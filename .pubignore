@@ -4,7 +4,7 @@
 **/.DS_Store
 .idea/
 *.iml
-.metadata
+**/.metadata
 
 # Root-level platform folders (legacy; example/ has its own)
 android/

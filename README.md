@@ -1,13 +1,13 @@
-# state_view
+# flutter_state_view
 
-[![pub package](https://img.shields.io/pub/v/state_view.svg)](https://pub.dev/packages/state_view)
+[![pub package](https://img.shields.io/pub/v/flutter_state_view.svg)](https://pub.dev/packages/flutter_state_view)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
-**state_view** is a production-ready Flutter package by [**GreeLogix**](https://greelogix.com) for **async state management UI**.
+**flutter_state_view** is a production-ready Flutter package by [**GreeLogix**](https://greelogix.com) for **async state management UI**.
 
 Replace hundreds of lines of `if (loading) … if (error) …` boilerplate with a single, generic widget that handles **loading**, **success**, **empty**, **error**, and **idle** states — with beautiful defaults, smooth transitions, and full customization.
 
-Use `state_view` when you need a clean Flutter solution for:
+Use `flutter_state_view` when you need a clean Flutter solution for:
 - loading and skeleton screens
 - empty states and no-data UX
 - error handling UI with retry
@@ -19,7 +19,7 @@ Use `state_view` when you need a clean Flutter solution for:
 ## Table of Contents
 
 - [Features](#features)
-- [Why state_view](#why-state_view)
+- [Why state_view](#why-flutter_state_view)
 - [Screenshots](#screenshots)
 - [Installation](#installation)
 - [Quick Start](#quick-start)
@@ -70,7 +70,7 @@ Use `state_view` when you need a clean Flutter solution for:
 
 ---
 
-## Why state_view
+## Why flutter_state_view
 
 - **SEO keywords:** Flutter state management, async UI, loading widget, empty state widget, error state widget, skeleton loader, shimmer loader, retry UI.
 - **Developer value:** fewer conditionals, consistent UX, and a stable API for long-term product screens.
@@ -100,7 +100,7 @@ Add to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  state_view: ^0.2.0
+  flutter_state_view: ^1.0.0
 ```
 
 ```bash
@@ -110,7 +110,7 @@ flutter pub get
 Import it:
 
 ```dart
-import 'package:state_view/state_view.dart';
+import 'package:flutter_state_view/flutter_state_view.dart';
 ```
 
 ---
@@ -574,7 +574,7 @@ StateViewLocalizations(
 
 ## Framework Integration
 
-`state_view` has **zero external dependencies**. It works with any state management:
+`flutter_state_view` has **zero external dependencies**. It works with any state management:
 
 ### With FutureBuilder
 
@@ -783,7 +783,7 @@ See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## More from GreeLogix
 
-`state_view` is built and maintained by [**GreeLogix**](https://greelogix.com) — a technology solutions company specializing in Flutter, web, and mobile development. Check out our other open-source Flutter packages on [pub.dev](https://pub.dev/publishers/greelogix.com/packages):
+`flutter_state_view` is built and maintained by [**GreeLogix**](https://greelogix.com) — a technology solutions company specializing in Flutter, web, and mobile development. Check out our other open-source Flutter packages on [pub.dev](https://pub.dev/publishers/greelogix.com/packages):
 
 | Package | Description |
 | --- | --- |

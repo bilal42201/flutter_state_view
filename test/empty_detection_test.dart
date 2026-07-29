@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:state_view/src/utils/empty_detection.dart';
+import 'package:flutter_state_view/src/utils/empty_detection.dart';
 
 void main() {
   group('isDataEmpty', () {

@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
-import 'package:state_view/src/controller/state_view_snapshot.dart';
-import 'package:state_view/src/enums/view_state.dart';
+import 'package:flutter_state_view/src/controller/state_view_snapshot.dart';
+import 'package:flutter_state_view/src/enums/view_state.dart';
 
 /// Holds [ViewState] and optional data for [ControlledStateView].
 ///

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:state_view/src/theme/state_view_theme.dart';
+import 'package:flutter_state_view/src/theme/state_view_theme.dart';
 
 /// Full-area panel that applies [StateViewTheme.backgroundColor].
 class StatePanel extends StatelessWidget {

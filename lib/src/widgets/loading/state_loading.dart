@@ -2,8 +2,8 @@ import 'dart:math' as math;
 
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:state_view/src/localization/state_view_strings.dart';
-import 'package:state_view/src/theme/state_view_theme.dart';
+import 'package:flutter_state_view/src/localization/state_view_strings.dart';
+import 'package:flutter_state_view/src/theme/state_view_theme.dart';
 
 /// Built-in loading indicators for [StateView].
 ///

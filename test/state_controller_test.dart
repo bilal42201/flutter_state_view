@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:state_view/state_view.dart';
+import 'package:flutter_state_view/flutter_state_view.dart';
 
 void main() {
   group('StateController', () {
