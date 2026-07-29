@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_state_view/src/enums/state_transition.dart';
+import 'package:smart_state_view/src/enums/state_transition.dart';
 
 /// Returns an [AnimatedSwitcher] transition builder for [transition].
 AnimatedSwitcherTransitionBuilder stateTransitionBuilder(

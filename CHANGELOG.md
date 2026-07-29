@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Renamed package from `state_view` to `flutter_state_view`
+- Renamed package from `state_view` to `smart_state_view`
 - First stable release under GreeLogix publisher
 - Added GreeLogix branding, package links, and SEO-optimized metadata
 

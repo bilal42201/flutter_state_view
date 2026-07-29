@@ -1,4 +1,4 @@
-name: flutter_state_view
+name: smart_state_view
 description: >-
   A production-ready Flutter async state management widget by GreeLogix for
   loading, success, empty, error, and idle screens with animations, overlay
@@ -13,7 +13,7 @@ topics:
   - loading
   - error-handling
   - widget
-
+ 
 environment:
   sdk: ^3.5.0
   flutter: ">=3.24.0"

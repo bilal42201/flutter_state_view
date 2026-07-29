@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:flutter_state_view/src/enums/view_state.dart';
+import 'package:smart_state_view/src/enums/view_state.dart';
 
 /// Immutable state held by [StateController].
 @immutable

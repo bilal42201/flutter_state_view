@@ -1,7 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/widgets.dart';
-import 'package:flutter_state_view/src/enums/view_state.dart';
+import 'package:smart_state_view/src/enums/view_state.dart';
 
 /// Maps [AsyncSnapshot] connection state to [ViewState] without extra packages.
 extension AsyncSnapshotViewStateX<T> on AsyncSnapshot<T> {

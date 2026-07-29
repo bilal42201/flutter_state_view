@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_state_view/src/controller/state_controller.dart';
-import 'package:flutter_state_view/src/controller/state_view_snapshot.dart';
-import 'package:flutter_state_view/src/enums/state_transition.dart';
-import 'package:flutter_state_view/src/enums/view_state.dart';
-import 'package:flutter_state_view/src/theme/state_view_theme.dart';
-import 'package:flutter_state_view/src/transitions/state_transition_wrapper.dart';
-import 'package:flutter_state_view/src/utils/empty_detection.dart';
-import 'package:flutter_state_view/src/widgets/empty/state_empty.dart';
-import 'package:flutter_state_view/src/widgets/error/state_error.dart';
-import 'package:flutter_state_view/src/widgets/loading/state_loading.dart';
-import 'package:flutter_state_view/src/widgets/state_panel.dart';
+import 'package:smart_state_view/src/controller/state_controller.dart';
+import 'package:smart_state_view/src/controller/state_view_snapshot.dart';
+import 'package:smart_state_view/src/enums/state_transition.dart';
+import 'package:smart_state_view/src/enums/view_state.dart';
+import 'package:smart_state_view/src/theme/state_view_theme.dart';
+import 'package:smart_state_view/src/transitions/state_transition_wrapper.dart';
+import 'package:smart_state_view/src/utils/empty_detection.dart';
+import 'package:smart_state_view/src/widgets/empty/state_empty.dart';
+import 'package:smart_state_view/src/widgets/error/state_error.dart';
+import 'package:smart_state_view/src/widgets/loading/state_loading.dart';
+import 'package:smart_state_view/src/widgets/state_panel.dart';
 
 /// Displays the correct UI for [ViewState] with optional data [T].
 ///

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_state_view/flutter_state_view.dart';
+import 'package:smart_state_view/flutter_state_view.dart';
 
 import 'demo_pages.dart';
 

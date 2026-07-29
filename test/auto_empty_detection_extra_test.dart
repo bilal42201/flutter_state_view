@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:flutter_state_view/flutter_state_view.dart';
+import 'package:smart_state_view/flutter_state_view.dart';
 
 Widget _wrap<T>(StateView<T> view) {
   return MaterialApp(home: Scaffold(body: view));
