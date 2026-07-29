@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.0.0] - 2026-07-29
+
+### Changed
+
+- Renamed package from `state_view` to `flutter_state_view`
+- First stable release under GreeLogix publisher
+- Added GreeLogix branding, package links, and SEO-optimized metadata
+
 ## [0.2.0] - 2026-07-29
 
 ### Added
