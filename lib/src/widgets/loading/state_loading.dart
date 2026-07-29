@@ -66,28 +66,39 @@ abstract final class StateLoading {
     double height = 72,
     EdgeInsets padding = const EdgeInsets.all(16),
   }) {
-    return Builder(
-      builder: (context) {
-        final theme = context.stateViewTheme;
-        return Semantics(
-          label: StateViewLocalizations.of(context).loadingSemanticsLabel,
-          child: ListView.separated(
-            padding: padding,
-            physics: const NeverScrollableScrollPhysics(),
-            itemCount: itemCount,
-            separatorBuilder: (_, __) => SizedBox(height: theme.spacing),
-            itemBuilder: (_, __) => Container(
-              height: height,
-              decoration: BoxDecoration(
-                color: theme.primaryColor?.withValues(alpha: 0.08) ??
-                    Theme.of(context).colorScheme.surfaceContainerHighest,
-                borderRadius: BorderRadius.circular(theme.borderRadius),
-              ),
-            ),
+    return Builder(builder: (context) {
+      final theme = context.stateViewTheme;
+      final colorScheme = Theme.of(context).colorScheme;
+      final brightness = Theme.of(context).brightness;
+      final baseColor = brightness == Brightness.dark
+          ? colorScheme.surfaceContainerHighest.withValues(alpha: 0.55)
+          : colorScheme.surfaceContainerHighest.withValues(alpha: 0.9);
+      return Semantics(
+        label: StateViewLocalizations.of(context).loadingSemanticsLabel,
+        child: Padding(
+          padding: padding,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: List.generate(itemCount, (index) {
+              final isLast = index == itemCount - 1;
+              return Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    height: height,
+                    decoration: BoxDecoration(
+                      color: baseColor,
+                      borderRadius: BorderRadius.circular(theme.borderRadius),
+                    ),
+                  ),
+                  if (!isLast) SizedBox(height: theme.spacing),
+                ],
+              );
+            }),
           ),
-        );
-      },
-    );
+        ),
+      );
+    });
   }
 
   /// Shimmer effect over skeleton placeholders.
@@ -140,6 +151,9 @@ class _ShimmerLoadingState extends State<_ShimmerLoading>
 
   @override
   Widget build(BuildContext context) {
+    final colorScheme = Theme.of(context).colorScheme;
+    final brightness = Theme.of(context).brightness;
+    final shimmerDark = brightness == Brightness.dark;
     return AnimatedBuilder(
       animation: _controller,
       builder: (context, child) {
@@ -148,10 +162,16 @@ class _ShimmerLoadingState extends State<_ShimmerLoading>
             return LinearGradient(
               begin: Alignment(-1 - _controller.value * 2, 0),
               end: Alignment(1 - _controller.value * 2, 0),
-              colors: const [
-                Color(0xFFE0E0E0),
-                Color(0xFFF5F5F5),
-                Color(0xFFE0E0E0),
+              colors: [
+                shimmerDark
+                    ? colorScheme.surfaceContainerHighest
+                    : colorScheme.surfaceContainerHigh,
+                shimmerDark
+                    ? colorScheme.surfaceContainerLow
+                    : colorScheme.surfaceContainerLowest,
+                shimmerDark
+                    ? colorScheme.surfaceContainerHighest
+                    : colorScheme.surfaceContainerHigh,
               ],
               stops: const [0.1, 0.5, 0.9],
             ).createShader(bounds);

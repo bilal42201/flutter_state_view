@@ -5,6 +5,22 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.0] - 2026-07-29
+
+### Added
+
+- `StateViewSnapshot<T>` and `ValueNotifier`-backed `StateController`
+- `StatePanel` themed backgrounds and accessibility text scaling
+- `AsyncSnapshot` / `Future` extensions for framework-agnostic wiring
+- Expanded tests (transitions, refresh, extensions, overlay cache)
+- Example app tabs: controller, gallery, overlay, built-ins
+
+### Changed
+
+- Platform projects moved under `example/`
+- Overlay loading retains last success UI without requiring concurrent data
+- `ControlledStateView` uses `ValueListenableBuilder`
+
 ## [0.1.0] - 2026-07-29
 
 ### Added

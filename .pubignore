@@ -1,0 +1,16 @@
+# Exclude generated and local-only files from published package archives.
+**/.dart_tool/
+**/build/
+**/.DS_Store
+.idea/
+*.iml
+.metadata
+
+# Root-level platform folders (legacy; example/ has its own)
+android/
+ios/
+linux/
+macos/
+web/
+windows/
+

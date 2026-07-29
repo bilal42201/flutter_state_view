@@ -104,53 +104,54 @@ class _StateErrorLayout extends StatelessWidget {
       label: strings.errorSemanticsLabel,
       liveRegion: true,
       child: Center(
-        child: ConstrainedBox(
-          constraints: BoxConstraints(maxWidth: maxContentWidth),
-          child: Padding(
-            padding: EdgeInsets.all(padding),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  width: 120,
-                  height: 120,
-                  decoration: BoxDecoration(
-                    color: colorScheme.errorContainer.withValues(alpha: 0.35),
-                    borderRadius:
-                        BorderRadius.circular(theme.borderRadius * 2),
+          child: ConstrainedBox(
+            constraints: BoxConstraints(maxWidth: maxContentWidth),
+            child: Padding(
+              padding: EdgeInsets.all(padding),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Container(
+                    width: 120,
+                    height: 120,
+                    decoration: BoxDecoration(
+                      color: colorScheme.errorContainer.withValues(alpha: 0.35),
+                      borderRadius:
+                          BorderRadius.circular(theme.borderRadius * 2),
+                    ),
+                    child: Icon(
+                      icon,
+                      size: 56,
+                      color: colorScheme.error,
+                    ),
                   ),
-                  child: Icon(
-                    icon,
-                    size: 56,
-                    color: colorScheme.error,
-                  ),
-                ),
-                SizedBox(height: theme.spacing * 1.5),
-                Text(
-                  titleKey(strings),
-                  style: theme.titleStyle?.copyWith(color: colorScheme.error),
-                  textAlign: TextAlign.center,
-                ),
-                SizedBox(height: theme.spacing * 0.5),
-                Text(
-                  subtitleKey(strings),
-                  style: theme.subtitleStyle,
-                  textAlign: TextAlign.center,
-                ),
-                if (onRetry != null) ...[
                   SizedBox(height: theme.spacing * 1.5),
-                  FilledButton.tonal(
-                    style: theme.buttonStyle,
-                    onPressed: onRetry,
-                    child: Text(strings.retry),
+                  Text(
+                    titleKey(strings),
+                    style:
+                        theme.titleStyle?.copyWith(color: colorScheme.error),
+                    textAlign: TextAlign.center,
                   ),
+                  SizedBox(height: theme.spacing * 0.5),
+                  Text(
+                    subtitleKey(strings),
+                    style: theme.subtitleStyle,
+                    textAlign: TextAlign.center,
+                  ),
+                  if (onRetry != null) ...[
+                    SizedBox(height: theme.spacing * 1.5),
+                    FilledButton.tonal(
+                      style: theme.buttonStyle,
+                      onPressed: onRetry,
+                      child: Text(strings.retry),
+                    ),
+                  ],
                 ],
-              ],
+              ),
             ),
           ),
         ),
-      ),
     );
   }
 }

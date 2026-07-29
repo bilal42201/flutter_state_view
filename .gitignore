@@ -31,7 +31,10 @@ migrate_working_dir/
 .pub-cache/
 .pub/
 /build/
+**/build/
 /coverage/
+.metadata
+.flutter-plugins
 
 # Symbolication related
 app.*.symbols

@@ -15,6 +15,7 @@ void main() {
 
     test('initial idle', () {
       expect(controller.state, ViewState.idle);
+      expect(controller.value.state, ViewState.idle);
     });
 
     test('transitions', () {
@@ -24,6 +25,7 @@ void main() {
       controller.success('ok');
       expect(controller.state, ViewState.success);
       expect(controller.data, 'ok');
+      expect(controller.value.error, isNull);
 
       controller.empty();
       expect(controller.state, ViewState.empty);
@@ -31,12 +33,13 @@ void main() {
       controller.error('fail');
       expect(controller.state, ViewState.error);
       expect(controller.failure, 'fail');
+      expect(controller.value.error, 'fail');
 
       controller.idle();
       expect(controller.state, ViewState.idle);
     });
 
-    test('notifies listeners', () {
+    test('notifies ValueListenable listeners', () {
       var count = 0;
       controller.addListener(() => count++);
       controller.loading();

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:state_view/src/controller/state_controller.dart';
+import 'package:state_view/src/controller/state_view_snapshot.dart';
 import 'package:state_view/src/enums/state_transition.dart';
 import 'package:state_view/src/enums/view_state.dart';
 import 'package:state_view/src/theme/state_view_theme.dart';
@@ -8,9 +9,11 @@ import 'package:state_view/src/utils/empty_detection.dart';
 import 'package:state_view/src/widgets/empty/state_empty.dart';
 import 'package:state_view/src/widgets/error/state_error.dart';
 import 'package:state_view/src/widgets/loading/state_loading.dart';
+import 'package:state_view/src/widgets/state_panel.dart';
 
 /// Displays the correct UI for [ViewState] with optional data [T].
 ///
+/// {@tool snippet}
 /// ```dart
 /// StateView<List<User>>(
 ///   state: ViewState.success,
@@ -18,7 +21,8 @@ import 'package:state_view/src/widgets/loading/state_loading.dart';
 ///   builder: (context, users) => UserList(users: users),
 /// )
 /// ```
-class StateView<T> extends StatelessWidget {
+/// {@end-tool}
+class StateView<T> extends StatefulWidget {
   /// Creates a [StateView].
   const StateView({
     required this.state,
@@ -65,7 +69,7 @@ class StateView<T> extends StatelessWidget {
   /// When true, [ViewState.success] with empty collections shows empty UI.
   final bool autoDetectEmpty;
 
-  /// When true, loading appears over success content (e.g. refresh).
+  /// When true, loading appears over the last success content (e.g. refresh).
   final bool overlayLoading;
 
   /// Whether to animate between states.
@@ -93,7 +97,7 @@ class StateView<T> extends StatelessWidget {
   final Object? error;
 
   /// Resolves [ViewState.success] to [ViewState.empty] when [autoDetectEmpty].
-  ViewState get effectiveState {
+  ViewState effectiveStateFor(T? data, ViewState state) {
     if (state == ViewState.success && autoDetectEmpty && isDataEmpty(data)) {
       return ViewState.empty;
     }
@@ -101,68 +105,110 @@ class StateView<T> extends StatelessWidget {
   }
 
   @override
+  State<StateView<T>> createState() => _StateViewState<T>();
+}
+
+class _StateViewState<T> extends State<StateView<T>> {
+  Widget? _lastSuccessChild;
+
+  @override
   Widget build(BuildContext context) {
-    final resolvedTheme = context.stateViewTheme.merge(theme);
-    final duration = animationDuration == const Duration(milliseconds: 300)
+    final effectiveState =
+        widget.effectiveStateFor(widget.data, widget.state);
+    final resolvedTheme = context.stateViewTheme.merge(widget.theme);
+    final duration = widget.animationDuration ==
+            const Duration(milliseconds: 300)
         ? resolvedTheme.animationDuration
-        : animationDuration;
-    final curve = animationCurve == Curves.easeInOut
+        : widget.animationDuration;
+    final curve = widget.animationCurve == Curves.easeInOut
         ? resolvedTheme.animationCurve
-        : animationCurve;
+        : widget.animationCurve;
 
-    final content = _buildStateContent(context, effectiveState);
-
-    final transitioned = StateTransitionWrapper(
-      transitionKey: effectiveState,
-      transition: transition,
-      duration: duration,
-      curve: curve,
-      animate: animateTransitions,
-      child: content,
-    );
-
-    if (overlayLoading &&
-        state == ViewState.loading &&
-        data != null &&
-        builder != null) {
-      return Stack(
-        alignment: Alignment.center,
-        children: [
-          _buildSuccess(context),
-          ColoredBox(
-            color: Colors.black.withValues(alpha: 0.08),
-            child: SizedBox.expand(
-              child: loading ?? StateLoading.adaptive(),
-            ),
-          ),
-        ],
+    if (effectiveState == ViewState.success) {
+      _lastSuccessChild = StatePanel(
+        theme: widget.theme,
+        child: _buildSuccess(context),
       );
     }
 
-    return transitioned;
+    if (widget.overlayLoading && widget.state == ViewState.loading) {
+      final underlay = _lastSuccessChild ??
+          (effectiveState != ViewState.loading
+              ? _buildStateContent(context, effectiveState, resolvedTheme)
+              : null);
+      if (underlay != null) {
+        return Stack(
+          alignment: Alignment.center,
+          children: [
+            underlay,
+            StatePanel(
+              theme: widget.theme,
+              child: ColoredBox(
+                color: Colors.black.withValues(alpha: 0.08),
+                child: SizedBox.expand(
+                  child: widget.loading ?? StateLoading.adaptive(),
+                ),
+              ),
+            ),
+          ],
+        );
+      }
+    }
+
+    final content =
+        _buildStateContent(context, effectiveState, resolvedTheme);
+
+    return StateTransitionWrapper(
+      transitionKey: effectiveState,
+      transition: widget.transition,
+      duration: duration,
+      curve: curve,
+      animate: widget.animateTransitions,
+      child: content,
+    );
   }
 
-  Widget _buildStateContent(BuildContext context, ViewState resolved) {
+  Widget _buildStateContent(
+    BuildContext context,
+    ViewState resolved,
+    StateViewTheme resolvedTheme,
+  ) {
     switch (resolved) {
       case ViewState.idle:
-        return idle ?? const SizedBox.shrink();
+        // Idle should not render a panel or background by default.
+        return widget.idle ?? const SizedBox.shrink();
       case ViewState.loading:
-        return loading ?? StateLoading.adaptive();
+        return StatePanel(
+          theme: widget.theme,
+          child: widget.loading ?? StateLoading.adaptive(),
+        );
       case ViewState.empty:
-        return empty ?? StateEmpty.noData(onAction: onRetry);
+        return StatePanel(
+          theme: widget.theme,
+          child: widget.empty ?? StateEmpty.noData(onAction: widget.onRetry),
+        );
       case ViewState.error:
-        return errorBuilder?.call(context, error) ??
-            StateError.unknown(onRetry: onRetry, error: error);
+        return StatePanel(
+          theme: widget.theme,
+          child: widget.errorBuilder?.call(context, widget.error) ??
+              StateError.unknown(
+                onRetry: widget.onRetry,
+                error: widget.error,
+              ),
+        );
       case ViewState.success:
-        return _buildSuccess(context);
+        return StatePanel(
+          theme: widget.theme,
+          child: _buildSuccess(context),
+        );
     }
   }
 
   Widget _buildSuccess(BuildContext context) {
-    final success = _buildSuccessIfPossible(context);
-    if (onRefresh != null) {
+    final success = _buildSuccessContent(context);
+    if (widget.onRefresh != null) {
       return RefreshIndicator(
-        onRefresh: onRefresh!,
+        onRefresh: widget.onRefresh!,
         child: success is ScrollView
             ? success
             : CustomScrollView(
@@ -179,24 +225,30 @@ class StateView<T> extends StatelessWidget {
     return success;
   }
 
-  Widget _buildSuccessIfPossible(BuildContext context) {
-    final build = builder;
-    if (build == null || data == null) {
+  Widget _buildSuccessContent(BuildContext context) {
+    final build = widget.builder;
+    if (build == null) {
       return const SizedBox.shrink();
     }
-    return build(context, data as T);
+    final payload = widget.data;
+    if (payload == null) {
+      return const SizedBox.shrink();
+    }
+    return build(context, payload);
   }
 }
 
 /// [StateView] driven by a [StateController].
 ///
+/// {@tool snippet}
 /// ```dart
 /// ControlledStateView<List<Item>>(
 ///   controller: controller,
 ///   builder: (context, items) => ItemList(items: items),
 /// )
 /// ```
-class ControlledStateView<T> extends StatefulWidget {
+/// {@end-tool}
+class ControlledStateView<T> extends StatelessWidget {
   /// Creates a controlled state view.
   const ControlledStateView({
     required this.controller,
@@ -220,70 +272,73 @@ class ControlledStateView<T> extends StatefulWidget {
   /// Source of truth for state and data.
   final StateController<T> controller;
 
+  /// Builds success UI from controller data.
   final Widget Function(BuildContext context, T data)? builder;
+
+  /// Custom loading widget.
   final Widget? loading;
+
+  /// Custom empty widget.
   final Widget? empty;
+
+  /// Custom error widget.
   final Widget Function(BuildContext context, Object? error)? errorBuilder;
+
+  /// Custom idle widget.
   final Widget? idle;
+
+  /// Auto-detect empty collections on success.
   final bool autoDetectEmpty;
+
+  /// Overlay loading on last success content.
   final bool overlayLoading;
+
+  /// Animate state transitions.
   final bool animateTransitions;
+
+  /// Transition duration.
   final Duration animationDuration;
+
+  /// Transition curve.
   final Curve animationCurve;
+
+  /// Retry callback.
   final VoidCallback? onRetry;
+
+  /// Pull-to-refresh on success.
   final Future<void> Function()? onRefresh;
+
+  /// Transition style.
   final StateTransition transition;
+
+  /// Theme overrides.
   final StateViewTheme? theme;
 
   @override
-  State<ControlledStateView<T>> createState() => _ControlledStateViewState<T>();
-}
-
-class _ControlledStateViewState<T> extends State<ControlledStateView<T>> {
-  @override
-  void initState() {
-    super.initState();
-    widget.controller.addListener(_onControllerChanged);
-  }
-
-  @override
-  void didUpdateWidget(covariant ControlledStateView<T> oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    if (oldWidget.controller != widget.controller) {
-      oldWidget.controller.removeListener(_onControllerChanged);
-      widget.controller.addListener(_onControllerChanged);
-    }
-  }
-
-  @override
-  void dispose() {
-    widget.controller.removeListener(_onControllerChanged);
-    super.dispose();
-  }
-
-  void _onControllerChanged() => setState(() {});
-
-  @override
   Widget build(BuildContext context) {
-    final c = widget.controller;
-    return StateView<T>(
-      state: c.state,
-      data: c.data,
-      error: c.failure,
-      builder: widget.builder,
-      loading: widget.loading,
-      empty: widget.empty,
-      errorBuilder: widget.errorBuilder,
-      idle: widget.idle,
-      autoDetectEmpty: widget.autoDetectEmpty,
-      overlayLoading: widget.overlayLoading,
-      animateTransitions: widget.animateTransitions,
-      animationDuration: widget.animationDuration,
-      animationCurve: widget.animationCurve,
-      onRetry: widget.onRetry,
-      onRefresh: widget.onRefresh,
-      transition: widget.transition,
-      theme: widget.theme,
+    return ValueListenableBuilder<StateViewSnapshot<T>>(
+      valueListenable: controller,
+      builder: (context, snapshot, _) {
+        return StateView<T>(
+          state: snapshot.state,
+          data: snapshot.data,
+          error: snapshot.error,
+          builder: builder,
+          loading: loading,
+          empty: empty,
+          errorBuilder: errorBuilder,
+          idle: idle,
+          autoDetectEmpty: autoDetectEmpty,
+          overlayLoading: overlayLoading,
+          animateTransitions: animateTransitions,
+          animationDuration: animationDuration,
+          animationCurve: animationCurve,
+          onRetry: onRetry,
+          onRefresh: onRefresh,
+          transition: transition,
+          theme: theme,
+        );
+      },
     );
   }
 }

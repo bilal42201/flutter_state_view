@@ -1,5 +1,5 @@
 name: state_view_example
-description: Demonstrates the state_view package.
+description: Flutter example app for async state UI with state_view.
 publish_to: 'none'
 version: 1.0.0
 
