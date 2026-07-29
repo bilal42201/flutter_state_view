@@ -1,0 +1,20 @@
+# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [0.1.0] - 2026-07-29
+
+### Added
+
+- `StateView<T>` and `ControlledStateView<T>` widgets
+- `ViewState` and `StateTransition` enums
+- `StateController<T>` for imperative state updates
+- Built-in loading, empty, and error widgets
+- `StateViewTheme` and `ThemeExtension` integration
+- Auto empty detection for collections and strings
+- Overlay loading and pull-to-refresh support
+- English localization via `StateViewLocalizations`
+- Example application and test suite
