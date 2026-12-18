@@ -673,7 +673,7 @@ ValueListenableBuilder<StateViewSnapshot<List<User>>>(
 
 ```text
 lib/
-  state_view.dart                  # Public barrel export
+  smart_state_view.dart            # Public barrel export
   src/
     enums/
       view_state.dart              # ViewState enum

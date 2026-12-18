@@ -13,7 +13,7 @@ Thank you for helping improve **state_view**!
 
 - Follow [Effective Dart](https://dart.dev/effective-dart).
 - Use `flutter analyze` with zero issues.
-- Keep the public API in `lib/state_view.dart` minimal and stable.
+- Keep the public API in `lib/smart_state_view.dart` minimal and stable.
 - Add dartdoc for new public APIs.
 - Add or update tests for behavior changes.
 
