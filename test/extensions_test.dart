@@ -3,6 +3,22 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_state_view/smart_state_view.dart';
 
 void main() {
+  test('watchState forwards the original failure to the error callback', () async {
+    final failure = Exception('offline');
+    final states = <ViewState>[];
+    Object? observed;
+    final result = await Future<int>.error(failure).watchState(
+      onState: (state, {data, error}) {
+        states.add(state);
+        observed = error;
+      },
+    );
+
+    expect(states, [ViewState.loading, ViewState.error]);
+    expect(observed, same(failure));
+    expect(result, isNull);
+  });
+
   test('waiting without data is loading', () {
     const snapshot = AsyncSnapshot<String>.waiting();
     expect(snapshot.toViewState(), ViewState.loading);

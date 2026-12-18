@@ -7,6 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+- Forward the original exception from a failed future to watchState listeners.
 - Fix the example and test imports after the package rename.
 - Shorten the package summary for pub.dev.
 
