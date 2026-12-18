@@ -42,13 +42,14 @@ extension FutureViewStateX<T> on Future<T> {
     required void Function(ViewState state, {T? data, Object? error}) onState,
   }) async {
     onState(ViewState.loading);
+    final T result;
     try {
-      final result = await this;
-      onState(ViewState.success, data: result);
-      return result;
-    } catch (e, st) {
-      onState(ViewState.error, error: st);
+      result = await this;
+    } catch (error) {
+      onState(ViewState.error, error: error);
       return null;
     }
+    onState(ViewState.success, data: result);
+    return result;
   }
 }
