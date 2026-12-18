@@ -1,8 +1,7 @@
 name: smart_state_view
 description: >-
-  A production-ready Flutter async state management widget by GreeLogix for
-  loading, success, empty, error, and idle screens with animations, overlay
-  loading, pull-to-refresh, skeleton/shimmer loaders, and full customization.
+  Flutter widgets for loading, empty, error and success states with retry
+  actions, pull-to-refresh, animated transitions and skeleton loaders.
 version: 1.0.0
 homepage: https://github.com/greelogix/flutter_state_view
 repository: https://github.com/greelogix/flutter_state_view
