@@ -7,6 +7,22 @@ permissions:
   contents: read
 jobs:
   test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter analyze --no-fatal-infos lib test
+      - name: Run non-golden tests on stable Flutter
+        shell: bash
+        run: |
+          mapfile -d '' files < <(find test -name '*_test.dart' ! -path 'test/golden/*' -print0)
+          flutter test --no-pub "${files[@]}"
+  golden:
     # Match the platform and Flutter SDK used for the checked-in golden images.
     runs-on: macos-15
     timeout-minutes: 15
@@ -18,5 +34,4 @@ jobs:
           flutter-version: '3.50.1'
           cache: true
       - run: flutter pub get
-      - run: flutter analyze --no-fatal-infos lib test
-      - run: flutter test --no-pub
+      - run: flutter test --no-pub test/golden
