@@ -100,7 +100,7 @@ Add to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  smart_state_view: ^1.0.0
+  smart_state_view: ^1.0.1
 ```
 
 ```bash
@@ -373,13 +373,19 @@ ControlledStateView<List<Product>>(
 )
 ```
 
-### Typical usage pattern
+### Loading products safely
+
+The [complete ProductPage example](https://github.com/greelogix/flutter_state_view/blob/main/example/lib/product_page.dart) accepts a loader. Try it as the home page of a Material app.
 
 ```dart
-class ProductPage extends StatefulWidget { ... }
+ProductPage(fetchProducts: () async => ['Coffee', 'Tea'])
+```
 
-class _ProductPageState extends State<ProductPage> {
-  final _controller = StateController<List<Product>>();
+If the user leaves while the loader is running, the page disposes its controller. Check `mounted` before reporting either success or failure. A request counter also keeps an older response from replacing a newer refresh.
+
+```dart
+  final _controller = StateController<List<String>>();
+  int _request = 0;
 
   @override
   void initState() {
@@ -388,12 +394,19 @@ class _ProductPageState extends State<ProductPage> {
   }
 
   Future<void> _loadProducts() async {
+    final request = ++_request;
     _controller.loading();
+    final List<String> products;
     try {
-      final products = await productRepository.fetchAll();
+      products = await widget.fetchProducts();
+    } catch (error) {
+      if (mounted && request == _request) {
+        _controller.error(error);
+      }
+      return;
+    }
+    if (mounted && request == _request) {
       _controller.success(products);
-    } catch (e) {
-      _controller.error(e);
     }
   }
 
@@ -402,20 +415,6 @@ class _ProductPageState extends State<ProductPage> {
     _controller.dispose();
     super.dispose();
   }
-
-  @override
-  Widget build(BuildContext context) {
-    return Scaffold(
-      appBar: AppBar(title: const Text('Products')),
-      body: ControlledStateView<List<Product>>(
-        controller: _controller,
-        onRetry: _loadProducts,
-        onRefresh: _loadProducts,
-        builder: (context, products) => ProductGrid(products: products),
-      ),
-    );
-  }
-}
 ```
 
 ---
