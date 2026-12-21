@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:smart_state_view/src/enums/state_transition.dart';
 
 /// Returns an [AnimatedSwitcher] transition builder for [transition].
@@ -30,10 +30,10 @@ AnimatedSwitcherTransitionBuilder stateTransitionBuilder(
       };
     case StateTransition.size:
       return (child, animation) => SizeTransition(
-            sizeFactor: animation,
-            alignment: Alignment.topCenter,
-            child: FadeTransition(opacity: animation, child: child),
-          );
+        sizeFactor: animation,
+        alignment: Alignment.topCenter,
+        child: FadeTransition(opacity: animation, child: child),
+      );
     case StateTransition.switcher:
       return AnimatedSwitcher.defaultTransitionBuilder;
   }
@@ -84,16 +84,10 @@ class StateTransitionWrapper extends StatelessWidget {
       layoutBuilder: (currentChild, previousChildren) {
         return Stack(
           alignment: Alignment.center,
-          children: <Widget>[
-            ...previousChildren,
-            if (currentChild != null) currentChild,
-          ],
+          children: <Widget>[...previousChildren, ?currentChild],
         );
       },
-      child: KeyedSubtree(
-        key: ValueKey(transitionKey),
-        child: child,
-      ),
+      child: KeyedSubtree(key: ValueKey(transitionKey), child: child),
     );
   }
 }

@@ -9,8 +9,7 @@ class StateViewStrings {
     this.noDataTitle = 'No data yet',
     this.noDataSubtitle = 'When content is available, it will appear here.',
     this.noInternetTitle = 'No connection',
-    this.noInternetSubtitle =
-        'Check your network settings and try again.',
+    this.noInternetSubtitle = 'Check your network settings and try again.',
     this.noOrdersTitle = 'No orders',
     this.noOrdersSubtitle = 'Your orders will show up here.',
     this.noMessagesTitle = 'No messages',
@@ -37,7 +36,8 @@ class StateViewStrings {
     this.networkErrorSubtitle =
         'Unable to reach the server. Check your connection.',
     this.serverErrorTitle = 'Something went wrong',
-    this.serverErrorSubtitle = 'The server returned an error. Please try again.',
+    this.serverErrorSubtitle =
+        'The server returned an error. Please try again.',
     this.timeoutTitle = 'Request timed out',
     this.timeoutSubtitle = 'The request took too long. Please try again.',
     this.permissionErrorTitle = 'Permission denied',
@@ -108,8 +108,8 @@ class StateViewLocalizations extends InheritedWidget {
 
   /// Returns [StateViewStrings] from context, or English defaults.
   static StateViewStrings of(BuildContext context) {
-    final inherited =
-        context.dependOnInheritedWidgetOfExactType<StateViewLocalizations>();
+    final inherited = context
+        .dependOnInheritedWidgetOfExactType<StateViewLocalizations>();
     return inherited?.strings ?? StateViewStrings.en;
   }
 

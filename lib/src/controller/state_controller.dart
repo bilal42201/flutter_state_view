@@ -19,12 +19,12 @@ class StateController<T> extends ValueNotifier<StateViewSnapshot<T>> {
     T? initialData,
     Object? initialError,
   }) : super(
-          StateViewSnapshot<T>(
-            state: initialState,
-            data: initialData,
-            error: initialError,
-          ),
-        );
+         StateViewSnapshot<T>(
+           state: initialState,
+           data: initialData,
+           error: initialError,
+         ),
+       );
 
   /// Current [ViewState].
   ViewState get state => value.state;
@@ -39,26 +39,17 @@ class StateController<T> extends ValueNotifier<StateViewSnapshot<T>> {
 
   /// Sets [ViewState.loading].
   void loading() {
-    value = value.copyWith(
-      state: ViewState.loading,
-      clearError: true,
-    );
+    value = value.copyWith(state: ViewState.loading, clearError: true);
   }
 
   /// Sets [ViewState.success] with [data].
   void success(T data) {
-    value = StateViewSnapshot<T>(
-      state: ViewState.success,
-      data: data,
-    );
+    value = StateViewSnapshot<T>(state: ViewState.success, data: data);
   }
 
   /// Sets [ViewState.empty], optionally preserving [data].
   void empty([T? data]) {
-    value = StateViewSnapshot<T>(
-      state: ViewState.empty,
-      data: data,
-    );
+    value = StateViewSnapshot<T>(state: ViewState.empty, data: data);
   }
 
   /// Sets [ViewState.error] with [error].
@@ -72,9 +63,6 @@ class StateController<T> extends ValueNotifier<StateViewSnapshot<T>> {
 
   /// Sets [ViewState.idle].
   void idle() {
-    value = value.copyWith(
-      state: ViewState.idle,
-      clearError: true,
-    );
+    value = value.copyWith(state: ViewState.idle, clearError: true);
   }
 }

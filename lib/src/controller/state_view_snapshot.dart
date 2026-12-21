@@ -5,11 +5,7 @@ import 'package:smart_state_view/src/enums/view_state.dart';
 @immutable
 class StateViewSnapshot<T> {
   /// Creates a snapshot.
-  const StateViewSnapshot({
-    required this.state,
-    this.data,
-    this.error,
-  });
+  const StateViewSnapshot({required this.state, this.data, this.error});
 
   /// Current [ViewState].
   final ViewState state;

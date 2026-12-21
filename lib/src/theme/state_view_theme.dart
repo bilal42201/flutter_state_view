@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Visual defaults for [StateView] and built-in state widgets.
 ///
@@ -83,11 +83,12 @@ class StateViewTheme {
       borderRadius: a.borderRadius + (b.borderRadius - a.borderRadius) * t,
       spacing: a.spacing + (b.spacing - a.spacing) * t,
       animationDuration: Duration(
-        microseconds: (a.animationDuration.inMicroseconds +
-                (b.animationDuration.inMicroseconds -
-                        a.animationDuration.inMicroseconds) *
-                    t)
-            .round(),
+        microseconds:
+            (a.animationDuration.inMicroseconds +
+                    (b.animationDuration.inMicroseconds -
+                            a.animationDuration.inMicroseconds) *
+                        t)
+                .round(),
       ),
       animationCurve: t < 0.5 ? a.animationCurve : b.animationCurve,
     );
@@ -125,16 +126,17 @@ class StateViewThemeExtension extends ThemeExtension<StateViewThemeExtension> {
 extension StateViewThemeContext on BuildContext {
   /// Resolved [StateViewTheme] from [ThemeData] extension and [ThemeData].
   StateViewTheme get stateViewTheme {
-    final extension =
-        Theme.of(this).extension<StateViewThemeExtension>();
+    final extension = Theme.of(this).extension<StateViewThemeExtension>();
     final base = extension?.data ?? const StateViewTheme();
     final theme = Theme.of(this);
     return StateViewTheme(
       primaryColor: base.primaryColor ?? theme.colorScheme.primary,
       backgroundColor: base.backgroundColor ?? theme.colorScheme.surface,
-      titleStyle: base.titleStyle ??
+      titleStyle:
+          base.titleStyle ??
           theme.textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w600),
-      subtitleStyle: base.subtitleStyle ??
+      subtitleStyle:
+          base.subtitleStyle ??
           theme.textTheme.bodyMedium?.copyWith(
             color: theme.colorScheme.onSurfaceVariant,
           ),

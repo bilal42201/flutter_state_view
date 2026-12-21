@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:smart_state_view/src/controller/state_controller.dart';
 import 'package:smart_state_view/src/controller/state_view_snapshot.dart';
 import 'package:smart_state_view/src/enums/state_transition.dart';
@@ -113,11 +113,10 @@ class _StateViewState<T> extends State<StateView<T>> {
 
   @override
   Widget build(BuildContext context) {
-    final effectiveState =
-        widget.effectiveStateFor(widget.data, widget.state);
+    final effectiveState = widget.effectiveStateFor(widget.data, widget.state);
     final resolvedTheme = context.stateViewTheme.merge(widget.theme);
-    final duration = widget.animationDuration ==
-            const Duration(milliseconds: 300)
+    final duration =
+        widget.animationDuration == const Duration(milliseconds: 300)
         ? resolvedTheme.animationDuration
         : widget.animationDuration;
     final curve = widget.animationCurve == Curves.easeInOut
@@ -132,7 +131,8 @@ class _StateViewState<T> extends State<StateView<T>> {
     }
 
     if (widget.overlayLoading && widget.state == ViewState.loading) {
-      final underlay = _lastSuccessChild ??
+      final underlay =
+          _lastSuccessChild ??
           (effectiveState != ViewState.loading
               ? _buildStateContent(context, effectiveState, resolvedTheme)
               : null);
@@ -155,8 +155,7 @@ class _StateViewState<T> extends State<StateView<T>> {
       }
     }
 
-    final content =
-        _buildStateContent(context, effectiveState, resolvedTheme);
+    final content = _buildStateContent(context, effectiveState, resolvedTheme);
 
     return StateTransitionWrapper(
       transitionKey: effectiveState,
@@ -190,17 +189,12 @@ class _StateViewState<T> extends State<StateView<T>> {
       case ViewState.error:
         return StatePanel(
           theme: widget.theme,
-          child: widget.errorBuilder?.call(context, widget.error) ??
-              StateError.unknown(
-                onRetry: widget.onRetry,
-                error: widget.error,
-              ),
+          child:
+              widget.errorBuilder?.call(context, widget.error) ??
+              StateError.unknown(onRetry: widget.onRetry, error: widget.error),
         );
       case ViewState.success:
-        return StatePanel(
-          theme: widget.theme,
-          child: _buildSuccess(context),
-        );
+        return StatePanel(theme: widget.theme, child: _buildSuccess(context));
     }
   }
 
@@ -214,10 +208,7 @@ class _StateViewState<T> extends State<StateView<T>> {
             : CustomScrollView(
                 physics: const AlwaysScrollableScrollPhysics(),
                 slivers: [
-                  SliverFillRemaining(
-                    hasScrollBody: false,
-                    child: success,
-                  ),
+                  SliverFillRemaining(hasScrollBody: false, child: success),
                 ],
               ),
       );

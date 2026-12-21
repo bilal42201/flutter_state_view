@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_state_view/smart_state_view.dart';
 
@@ -10,11 +10,7 @@ void main() {
   group('StateView', () {
     testWidgets('shows loading', (tester) async {
       await tester.pumpWidget(
-        wrap(
-          const StateView<void>(
-            state: ViewState.loading,
-          ),
-        ),
+        wrap(const StateView<void>(state: ViewState.loading)),
       );
       expect(find.byType(CircularProgressIndicator), findsOneWidget);
     });
@@ -122,8 +118,9 @@ void main() {
       expect(find.text('custom-empty'), findsOneWidget);
     });
 
-    testWidgets('overlay loading keeps list without builder requirement',
-        (tester) async {
+    testWidgets('overlay loading keeps list without builder requirement', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         wrap(
           StateView<List<String>>(
@@ -153,9 +150,8 @@ void main() {
             state: ViewState.success,
             data: const ['a'],
             onRefresh: () async {},
-            builder: (context, data) => ListView(
-              children: data.map(Text.new).toList(),
-            ),
+            builder: (context, data) =>
+                ListView(children: data.map(Text.new).toList()),
           ),
         ),
       );
@@ -180,11 +176,7 @@ void main() {
 
     testWidgets('idle by default shows nothing', (tester) async {
       await tester.pumpWidget(
-        wrap(
-          const StateView<void>(
-            state: ViewState.idle,
-          ),
-        ),
+        wrap(const StateView<void>(state: ViewState.idle)),
       );
       expect(find.byType(CircularProgressIndicator), findsNothing);
       expect(find.byType(Icon), findsNothing);

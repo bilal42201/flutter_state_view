@@ -4,7 +4,5 @@ import 'package:flutter/widgets.dart';
 typedef StateViewBuilder<T> = Widget Function(BuildContext context, T data);
 
 /// Signature for building error content in [StateView].
-typedef StateViewErrorBuilder = Widget Function(
-  BuildContext context,
-  Object? error,
-);
+typedef StateViewErrorBuilder =
+    Widget Function(BuildContext context, Object? error);
