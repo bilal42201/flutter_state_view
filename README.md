@@ -100,7 +100,7 @@ Add to your `pubspec.yaml`:
 
 ```yaml
 dependencies:
-  smart_state_view: ^1.0.1
+  smart_state_view: ^1.1.0
 ```
 
 ```bash

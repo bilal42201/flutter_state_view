@@ -2,7 +2,7 @@ name: smart_state_view
 description: >-
   Flutter widgets for loading, empty, error and success states with retry
   actions, pull-to-refresh, animated transitions and skeleton loaders.
-version: 1.0.1
+version: 1.1.0
 homepage: https://github.com/greelogix/flutter_state_view
 repository: https://github.com/greelogix/flutter_state_view
 issue_tracker: https://github.com/greelogix/flutter_state_view/issues
