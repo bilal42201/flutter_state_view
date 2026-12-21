@@ -41,17 +41,22 @@ class ExampleHomePage extends StatefulWidget {
 }
 
 class _ExampleHomePageState extends State<ExampleHomePage> {
+  int _request = 0;
   final _controller = StateController<List<String>>();
 
   @override
   void initState() {
     super.initState();
+    _loadItems();
+  }
+
+  Future<void> _loadItems() async {
+    final request = ++_request;
     _controller.loading();
-    Future<void>.delayed(const Duration(milliseconds: 900), () {
-      if (mounted) {
-        _controller.success(['Bloc', 'Riverpod', 'Provider', 'GetX']);
-      }
-    });
+    await Future<void>.delayed(const Duration(milliseconds: 900));
+    if (mounted && request == _request) {
+      _controller.success(['Bloc', 'Riverpod', 'Provider', 'GetX']);
+    }
   }
 
   @override
@@ -81,14 +86,16 @@ class _ExampleHomePageState extends State<ExampleHomePage> {
           children: [
             ControlledStateView<List<String>>(
               controller: _controller,
-              onRetry: () => _controller.loading(),
+              onRetry: _loadItems,
+              onRefresh: _loadItems,
               builder: (context, items) => ListView.builder(
+                physics: const AlwaysScrollableScrollPhysics(),
                 itemCount: items.length,
                 itemBuilder: (_, i) => ListTile(title: Text(items[i])),
               ),
               empty: StateEmpty.noData(),
               errorBuilder: (context, error) =>
-                  StateError.unknown(onRetry: () => _controller.loading()),
+                  StateError.unknown(onRetry: _loadItems),
             ),
             const DemoGalleryPage(),
             const OverlayDemoPage(),
