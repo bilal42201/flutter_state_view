@@ -1,11 +1,13 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_state_view/smart_state_view.dart';
 
 void main() {
   Widget frame(Widget child) {
     return MaterialApp(
-      theme: ThemeData(colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue)),
+      theme: ThemeData(
+        colorScheme: ColorScheme.fromSeed(seedColor: Colors.blue),
+      ),
       home: Scaffold(body: SizedBox(width: 960, height: 540, child: child)),
     );
   }
@@ -62,12 +64,7 @@ void main() {
 
   testWidgets('error state golden', (tester) async {
     await tester.pumpWidget(
-      frame(
-        StateView<void>(
-          state: ViewState.error,
-          onRetry: () {},
-        ),
-      ),
+      frame(StateView<void>(state: ViewState.error, onRetry: () {})),
     );
     await expectLater(
       find.byType(Scaffold),

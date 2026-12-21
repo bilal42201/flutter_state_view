@@ -1,14 +1,12 @@
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_state_view/smart_state_view.dart';
 
 Widget _wrap(Widget child, {required TargetPlatform platform}) {
   return MaterialApp(
     theme: ThemeData(platform: platform),
-    home: Scaffold(
-      body: Center(child: child),
-    ),
+    home: Scaffold(body: Center(child: child)),
   );
 }
 
@@ -46,7 +44,10 @@ void main() {
 
     testWidgets('skeleton renders placeholder layout', (tester) async {
       await tester.pumpWidget(
-        _wrap(StateLoading.skeleton(itemCount: 3), platform: TargetPlatform.android),
+        _wrap(
+          StateLoading.skeleton(itemCount: 3),
+          platform: TargetPlatform.android,
+        ),
       );
       expect(find.byType(ListView), findsNothing); // implementation uses Column
       expect(find.byType(Column), findsWidgets); // includes nested columns
@@ -54,7 +55,10 @@ void main() {
 
     testWidgets('shimmer renders ShaderMask', (tester) async {
       await tester.pumpWidget(
-        _wrap(StateLoading.shimmer(itemCount: 2), platform: TargetPlatform.android),
+        _wrap(
+          StateLoading.shimmer(itemCount: 2),
+          platform: TargetPlatform.android,
+        ),
       );
       expect(find.byType(ShaderMask), findsOneWidget);
     });
@@ -74,4 +78,3 @@ void main() {
     });
   });
 }
-

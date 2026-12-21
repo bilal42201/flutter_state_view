@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_state_view/smart_state_view.dart';
 
@@ -22,7 +22,9 @@ void main() {
       expect(find.text('empty-set'), findsOneWidget);
     });
 
-    testWidgets('success empty Iterable becomes ViewState.empty', (tester) async {
+    testWidgets('success empty Iterable becomes ViewState.empty', (
+      tester,
+    ) async {
       await tester.pumpWidget(
         _wrap(
           StateView<Iterable<int>>(
@@ -37,4 +39,3 @@ void main() {
     });
   });
 }
-

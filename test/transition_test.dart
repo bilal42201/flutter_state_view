@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:smart_state_view/smart_state_view.dart';
 
@@ -31,9 +31,9 @@ void main() {
   }
 
   for (final transition in StateTransition.values) {
-    testWidgets(
-      'transition $transition uses expected animation widgets',
-      (tester) async {
+    testWidgets('transition $transition uses expected animation widgets', (
+      tester,
+    ) async {
       await tester.pumpWidget(buildFor(transition));
       await tester.tap(find.byType(FloatingActionButton));
       await tester.pump();

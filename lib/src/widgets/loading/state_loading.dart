@@ -1,7 +1,7 @@
 import 'dart:math' as math;
 
-import 'package:flutter/cupertino.dart';
-import 'package:flutter/material.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:smart_state_view/src/localization/state_view_strings.dart';
 import 'package:smart_state_view/src/theme/state_view_theme.dart';
 
@@ -46,8 +46,8 @@ abstract final class StateLoading {
     return Builder(
       builder: (context) {
         final platform = Theme.of(context).platform;
-        final useCupertino = platform == TargetPlatform.iOS ||
-            platform == TargetPlatform.macOS;
+        final useCupertino =
+            platform == TargetPlatform.iOS || platform == TargetPlatform.macOS;
         return Semantics(
           label: StateViewLocalizations.of(context).loadingSemanticsLabel,
           child: Center(
@@ -66,46 +66,45 @@ abstract final class StateLoading {
     double height = 72,
     EdgeInsets padding = const EdgeInsets.all(16),
   }) {
-    return Builder(builder: (context) {
-      final theme = context.stateViewTheme;
-      final colorScheme = Theme.of(context).colorScheme;
-      final brightness = Theme.of(context).brightness;
-      final baseColor = brightness == Brightness.dark
-          ? colorScheme.surfaceContainerHighest.withValues(alpha: 0.55)
-          : colorScheme.surfaceContainerHighest.withValues(alpha: 0.9);
-      return Semantics(
-        label: StateViewLocalizations.of(context).loadingSemanticsLabel,
-        child: Padding(
-          padding: padding,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: List.generate(itemCount, (index) {
-              final isLast = index == itemCount - 1;
-              return Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Container(
-                    height: height,
-                    decoration: BoxDecoration(
-                      color: baseColor,
-                      borderRadius: BorderRadius.circular(theme.borderRadius),
+    return Builder(
+      builder: (context) {
+        final theme = context.stateViewTheme;
+        final colorScheme = Theme.of(context).colorScheme;
+        final brightness = Theme.of(context).brightness;
+        final baseColor = brightness == Brightness.dark
+            ? colorScheme.surfaceContainerHighest.withValues(alpha: 0.55)
+            : colorScheme.surfaceContainerHighest.withValues(alpha: 0.9);
+        return Semantics(
+          label: StateViewLocalizations.of(context).loadingSemanticsLabel,
+          child: Padding(
+            padding: padding,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: List.generate(itemCount, (index) {
+                final isLast = index == itemCount - 1;
+                return Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Container(
+                      height: height,
+                      decoration: BoxDecoration(
+                        color: baseColor,
+                        borderRadius: BorderRadius.circular(theme.borderRadius),
+                      ),
                     ),
-                  ),
-                  if (!isLast) SizedBox(height: theme.spacing),
-                ],
-              );
-            }),
+                    if (!isLast) SizedBox(height: theme.spacing),
+                  ],
+                );
+              }),
+            ),
           ),
-        ),
-      );
-    });
+        );
+      },
+    );
   }
 
   /// Shimmer effect over skeleton placeholders.
-  static Widget shimmer({
-    int itemCount = 4,
-    double height = 72,
-  }) {
+  static Widget shimmer({int itemCount = 4, double height = 72}) {
     return _ShimmerLoading(itemCount: itemCount, height: height);
   }
 
